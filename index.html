@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Нарисна геометрія та інженерна графіка</title>
+<meta name="claude:search" content="Електронний підручник з нарисної геометрії та інженерної графіки у двох частинах: лекції і графічні роботи. Темна тема, список тем у боковій панелі, пошук по тексту, креслення з можливістю збільшення. Схожий на навчальний посібник або конспект лекцій для студентів-механіків.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Макет: «аркуш креслення» — темна креслярська дошка з тонкою міліметровою сіткою,
+   бічний список тем і контент із основним написом (ГОСТ) замість звичайного заголовка. */
+:root{
+  --bg:#0a1016;--bg2:#0e161e;--panel:#121c26;--panel2:#18242f;--line:#233444;--line2:#2f4559;
+  --text:#d9e4ee;--muted:#8499ac;--dim:#5d7186;
+  --c1:#62c9ff;--c1bg:#0f2a3b;      /* лекції */
+  --c2:#f3b64a;--c2bg:#33260d;--c3:#7fdc9a;      /* графічні роботи */
+  --ok:#5ad6a0;--hl:#ffe08a;
+  --fs:17px;--sidew:340px;--hh:56px;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow","Segoe UI",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs)/1.65 var(--f-body);
+  background-image:linear-gradient(rgba(98,201,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(98,201,255,.035) 1px,transparent 1px);background-size:24px 24px;
+  -webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#070c11;z-index:60}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px;border-radius:4px}
+a{color:var(--c1)}
+.ptop{--ac:var(--c1)}
+/* шапка */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:var(--hh);display:flex;align-items:center;gap:12px;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+  background:#070c11f2;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;min-width:0}
+.brand svg{flex:none}
+.brand b{font:600 12px/1.15 var(--f-head);letter-spacing:.02em;text-transform:uppercase;max-width:170px}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tab{background:none;border:1px solid transparent;color:var(--muted);padding:7px 12px;border-radius:6px;font:500 14px var(--f-body);white-space:nowrap}
+.tab:hover{color:var(--text);background:var(--panel)}
+.tab[aria-selected=true]{color:var(--text);background:var(--panel2);border-color:var(--line2)}
+.tab[data-p=lec][aria-selected=true]{box-shadow:inset 0 -2px 0 var(--c1)}
+.tab[data-p=gr][aria-selected=true]{box-shadow:inset 0 -2px 0 var(--c2)}
+.tab[data-p=sr][aria-selected=true]{box-shadow:inset 0 -2px 0 var(--c3)}
+.list li.mod{padding:14px 6px 4px;font:600 .68rem/1.3 var(--f-mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--c3);opacity:.85}
+.grow{flex:1}
+.search{position:relative;width:min(300px,28vw)}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 10px 7px 32px;font-size:14px}
+.search input::placeholder{color:var(--dim)}
+.search svg{position:absolute;left:9px;top:50%;translate:0 -50%;color:var(--dim)}
+.tools{display:flex;gap:6px}
+.ib{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;height:34px;min-width:34px;padding:0 9px;font:500 13px var(--f-mono)}
+.ib:hover{border-color:var(--line2);background:var(--panel2)}
+.ib[aria-pressed=true]{border-color:var(--c1);color:var(--c1)}
+.menu{display:none}
+/* каркас */
+.wrap{display:grid;grid-template-columns:var(--sidew) minmax(0,1fr);min-height:calc(100vh - var(--hh))}
+.side{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - var(--hh) - env(safe-area-inset-top,0px));overflow:auto;
+  background:var(--bg2);border-right:1px solid var(--line);padding:14px 10px 24px max(10px,env(safe-area-inset-left,0px));overscroll-behavior:contain}
+.side h2{font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 8px 10px}
+.side h2 span{color:var(--ac)}
+.prog{margin:0 8px 12px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac);width:0}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.list a{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:8px;align-items:start;padding:8px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.4;border:1px solid transparent}
+.list a:hover{background:var(--panel)}
+.list a[aria-current=page]{background:var(--panel2);border-color:var(--line2)}
+.list .n{font:500 12px/1.9 var(--f-mono);color:var(--ac)}
+.list .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#c5d3df}
+.list a[aria-current=page] .t{color:#fff}
+.list .d{width:8px;height:8px;border-radius:50%;margin-top:7px;border:1px solid var(--dim)}
+.list .d.on{background:var(--ok);border-color:var(--ok)}
+.main{min-width:0;padding:28px max(24px,env(safe-area-inset-right,0px)) 80px clamp(20px,4vw,56px)}
+.page{max-width:880px}
+/* головна */
+.hero{padding:12px 0 8px}
+.hero .eyebrow{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:700 clamp(30px,5vw,48px)/1.05 var(--f-head);margin:10px 0 12px;text-wrap:balance;letter-spacing:-.005em}
+.hero p{color:var(--muted);max-width:60ch;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:26px}
+.card{--ac:var(--c1);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card[data-p=gr]{--ac:var(--c2)}
+.card[data-p=sr]{--ac:var(--c3)}
+@media (max-width:380px){.tabs .tab{padding:6px 6px;font-size:12px}.tabs{gap:0}}
+@media (max-width:1320px){.brand b{display:none}}
+.card:hover{border-color:var(--ac)}
+.card .k{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.card h3{font:700 26px/1.1 var(--f-head);margin:0}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.card .m{margin-top:8px;font:500 13px var(--f-mono);color:var(--text)}
+.cont{margin-top:18px}
+.cont button{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:10px 16px;font-size:15px}
+.cont button:hover{border-color:var(--c1)}
+.src{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+/* основний напис */
+.tb{display:grid;grid-template-columns:120px 150px minmax(0,1fr) 110px;border:2px solid var(--line2);border-radius:3px;background:var(--panel);margin-bottom:26px;--ac:var(--c1)}
+.tb.gr{--ac:var(--c2)}
+.tb>div{padding:7px 12px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);min-width:0}
+.tb>div:last-child,.tb>div:nth-child(4){border-right:0}
+.tb small{display:block;font:500 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.tb b{font:600 15px/1.3 var(--f-body);color:var(--ac)}
+.tb .title{grid-column:1/-1;border-right:0;border-bottom:0;padding:12px 14px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 9%,transparent),transparent 70%)}
+.tb .title h1{font:700 clamp(22px,3.4vw,31px)/1.2 var(--f-head);margin:2px 0 0;text-wrap:balance}
+/* текст */
+.doc{overflow-wrap:anywhere}
+.doc p{margin:0 0 .85em}
+.doc h3.sub{font:600 1.18em/1.3 var(--f-head);color:var(--ac,var(--c1));margin:1.8em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+.doc ol,.doc ul{padding-left:1.5em;margin:.3em 0 1em}
+.doc li{margin:.25em 0}
+.doc li::marker{color:var(--ac,var(--c1))}
+.doc aside.more{margin-top:2.4em;padding:14px 18px;border:1px solid var(--line);border-left:3px solid var(--ac,var(--c1));border-radius:4px;background:rgba(255,255,255,.03)}
+.doc aside.more h3.sub{margin-top:0;border:0}
+.doc aside.more a{color:var(--ac,var(--c1))}
+.doc .svgs{display:flex;flex-wrap:wrap;gap:14px;margin:1.2em 0}
+.doc figure.svgfig{margin:0;flex:1 1 320px;min-width:0;max-width:640px}
+.doc figure.svgfig svg{width:100%;height:auto;display:block;background:#0e161e;border:1px solid var(--line);border-radius:6px}
+.doc figure.svgfig figcaption{font-size:.78em;line-height:1.4;color:var(--muted);margin-top:6px}
+.doc strong{color:#fff;font-weight:600}
+.doc .fig{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:1.1em 0 .6em}
+.doc .fig img{max-width:100%;height:auto;cursor:zoom-in;border-radius:3px}
+.doc img.photo{background:#d9dde1;filter:brightness(.9) contrast(1.03);padding:0}
+body.inv .doc img.line,body.inv .lb img.line{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;background:transparent}
+body:not(.inv) .doc img.line{background:#fff;filter:brightness(.92)}
+.doc .cap{text-align:center;font:400 13px/1.4 var(--f-mono);color:var(--muted);margin:.2em 0 1.4em}
+.doc img{outline:0}
+.tblwrap{overflow-x:auto;margin:1em 0 1.3em;border:1px solid var(--line);border-radius:6px}
+.doc table{border-collapse:collapse;width:100%;font-size:.92em}
+.doc th,.doc td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+.doc tr:first-child td,.doc th{background:var(--panel2)}
+.doc math{font-size:1.08em}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.pn a:hover{border-color:var(--ac,var(--c1))}
+.pn small{font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.pn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4}
+.pn a:last-child{text-align:right}
+.pn .ph{visibility:hidden}
+/* пошук */
+.res{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.res a{display:block;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.res a:hover{border-color:var(--line2);background:var(--panel2)}
+.res small{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+.res small.l{color:var(--c1)}.res small.g{color:var(--c2)}.res small.s{color:var(--c3)}
+.res b{display:block;font:600 16px/1.3 var(--f-head);margin:3px 0}
+.res p{margin:0;color:var(--muted);font-size:14px}
+mark{background:#ffe08a33;color:var(--hl);border-radius:2px;padding:0 1px}
+/* лайтбокс */
+.lb{position:fixed;inset:0;z-index:100;background:#03070bee;display:none;overflow:auto;padding:max(20px,env(safe-area-inset-top,0px)) 20px 20px}
+.lb.on{display:block}
+.lb img{display:block;margin:0 auto;max-width:100%;height:auto;cursor:zoom-in;background:transparent}
+.lb.z img{max-width:none;cursor:zoom-out}
+.lb button{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:101;background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:8px 14px;font-size:14px}
+.lb .hint{position:fixed;bottom:12px;left:50%;translate:-50% 0;color:var(--muted);font:12px var(--f-mono)}
+.scrim{display:none}
+@media (max-width:980px){
+  .search{width:auto;flex:1;max-width:240px}
+  .brand b{display:none}
+}
+@media (max-width:820px){
+  :root{--fs:16px}
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .menu{display:inline-flex;align-items:center;justify-content:center}
+  .side{position:fixed;z-index:70;left:0;top:calc(var(--hh) + env(safe-area-inset-top,0px));bottom:0;height:auto;width:min(88vw,360px);translate:-105% 0;transition:translate .22s ease;box-shadow:0 0 40px #000a}
+  body.open .side{translate:0 0}
+  body.open .scrim{display:block;position:fixed;inset:0;z-index:65;background:#0008}
+  .main{padding:20px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+  .tabs{margin-left:0}.tab{padding:7px 9px;font-size:13px}
+  .tools .opt{display:none}.lg{display:none}.brand{display:none}
+  .tb .title h1{font-size:21px}.tb>div{padding:6px 10px}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb>div:nth-child(2){border-right:0}
+  .tb>div:nth-child(3),.tb>div:nth-child(4){grid-column:auto}
+  .pn{grid-template-columns:1fr}
+  .search{display:none}
+  body.srch .search{display:block;position:absolute;left:12px;right:12px;top:calc(var(--hh) - 6px);max-width:none;background:var(--bg);padding:6px;border:1px solid var(--line);border-radius:8px;z-index:55}
+}
+@media (max-width:520px){
+  .bar{gap:6px}
+  .tabs .tab{padding:6px 9px}
+  .ib{min-width:32px;padding:0 6px}
+  .tb{margin-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}
+</style>
+
+<header class="bar" id="bar">
+  <button class="ib menu" id="menu" aria-label="Список тем">☰</button>
+  <button class="brand" id="home" aria-label="На головну">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="2" stroke="#62c9ff" stroke-width="1.5"/><path d="M2 17h22M9 2v22" stroke="#2f4559" stroke-width="1"/><circle cx="16.5" cy="9.5" r="4" stroke="#f3b64a" stroke-width="1.5"/><path d="M12 9.5h9M16.5 5v9" stroke="#f3b64a" stroke-width=".8" stroke-dasharray="2 1.4"/></svg>
+    <b>Нарисна геометрія та інженерна графіка</b>
+  </button>
+  <nav class="tabs" role="tablist" aria-label="Частини підручника">
+    <button class="tab" role="tab" data-p="lec" aria-selected="true"><span class="lg">Частина 1 · </span>Лекції</button>
+    <button class="tab" role="tab" data-p="gr" aria-selected="false"><span class="lg">Частина 2 · </span>Графічні</button>
+    <button class="tab" role="tab" data-p="sr" aria-selected="false"><span class="lg">Частина 3 · </span>Самостійна</button>
+  </nav>
+  <span class="grow"></span>
+  <label class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.5"/></svg><input id="q" type="search" placeholder="Пошук по підручнику" autocomplete="off" aria-label="Пошук по підручнику"></label>
+  <div class="tools">
+    <button class="ib srchbtn" id="sbtn" aria-label="Пошук" style="display:none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="ib opt" id="fm" aria-label="Менший шрифт">A−</button>
+    <button class="ib opt" id="fp" aria-label="Більший шрифт">A+</button>
+    <button class="ib" id="inv" aria-pressed="true" title="Адаптація креслень до темного фону" aria-label="Адаптація креслень до темного фону"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-3px"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg><span class="opt"> Креслення</span></button>
+  </div>
+</header>
+<div class="wrap">
+  <aside class="side" id="side" aria-label="Список тем"></aside>
+  <main class="main" id="main"><div class="page" id="page"></div></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="lb" id="lb" role="dialog" aria-label="Збільшене зображення"><button id="lbx">Закрити ✕</button><img alt="Ілюстрація" id="lbi"><div class="hint">клік — масштаб 100% · Esc — закрити</div></div>
+
+<script src="content.js"></script>
+<script>
+(function(){
+"use strict";
+var B=window.BOOK,$=function(i){return document.getElementById(i)};
+var PARTS={lec:{pre:'l',name:'Лекції',num:'Частина 1',unit:'лекція',short:'Лекція',ac:'var(--c1)',desc:'Теоретичний курс: від стандартів СКД (ДСТУ ISO) та геометричних побудов до складальних креслень і деталювання.'},
+           gr:{pre:'g',name:'Графічні роботи',num:'Частина 2',unit:'робота',short:'Графічна робота',ac:'var(--c2)',desc:'Завдання для кресленнєвих робіт: що виконати, у якому порядку, з теоретичними відомостями й зразками.'},
+           sr:{pre:'s',name:'Самостійна робота',num:'Частина 3',unit:'тема',short:'Тема самостійної роботи',ac:'var(--c3)',desc:'Теоретичні відомості до тем самостійного опрацювання до розділів курсу: коротко, з формулами, порядком побудови та посиланнями на відкриті джерела.'}};
+var plural=function(n,a,b,c){var m=n%10,h=n%100;return n+' '+(m==1&&h!=11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c))};
+var units={lec:['лекція','лекції','лекцій'],gr:['робота','роботи','робіт'],sr:['тема','теми','тем']};
+var cur={part:'lec',id:null};
+var store={get:function(k,d){try{var v=localStorage.getItem('eg_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('eg_'+k,JSON.stringify(v))}catch(e){}}};
+var read=store.get('read',{}),fs=store.get('fs',17),inv=store.get('inv',true);
+var byId={};['lec','gr','sr'].forEach(function(p){B[p].forEach(function(x){x.part=p;byId[x.id]=x;x.imgs=(x.html.match(/data-i=/g)||[]).length})});
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function setFs(v){fs=Math.max(14,Math.min(24,v));document.documentElement.style.setProperty('--fs',fs+'px');store.set('fs',fs)}
+function setInv(v){inv=v;document.body.classList.toggle('inv',v);$('inv').setAttribute('aria-pressed',v);store.set('inv',v)}
+function done(p){return B[p].filter(function(x){return read[x.id]}).length}
+function sideList(p){
+  var P=PARTS[p],arr=B[p],d=done(p);
+  var h='<h2><span>'+P.num+'</span> · '+P.name+'</h2><div class="prog" aria-hidden="true"><i style="width:'+Math.round(100*d/arr.length)+'%"></i></div><ol class="list" style="--ac:'+P.ac+'">';
+  arr.forEach(function(x){h+='<li><a href="#'+x.id+'" data-id="'+x.id+'" title="'+esc(x.title)+'"><span class="n">'+String(x.n).padStart(2,'0')+'</span><span class="t">'+esc(x.title)+'</span><span class="d'+(read[x.id]?' on':'')+'" title="'+(read[x.id]?'прочитано':'')+'"></span></a></li>'});
+  $('side').innerHTML=h+'</ol>';$('side').style.setProperty('--ac',P.ac);
+}
+function tabs(p){document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.p===p)})}
+function markCur(){document.querySelectorAll('.list a').forEach(function(a){if(a.dataset.id===cur.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});var c=document.querySelector('.list a[aria-current]');if(c){var s=$('side'),r=c.getBoundingClientRect(),sr=s.getBoundingClientRect();if(r.top<sr.top+40||r.bottom>sr.bottom-20)s.scrollTop+=r.top-sr.top-120}}
+function showHome(){
+  cur.id=null;document.title='Нарисна геометрія та інженерна графіка';var last=store.get('last',null);
+  var h='<div class="hero"><div class="eyebrow">Електронний підручник · автор Олег Гладченко · спеціальність 131 Прикладна механіка</div><h1>Нарисна геометрія та інженерна графіка</h1><p>Лекційний курс і графічні роботи в одному місці. Оберіть частину та тему у списку зліва; креслення можна збільшувати кліком.</p></div><div class="cards">';
+  ['lec','gr','sr'].forEach(function(p){var P=PARTS[p],n=B[p].length;h+='<button class="card" data-p="'+p+'" data-go="'+B[p][0].id+'"><span class="k">'+P.num+'</span><h3>'+P.name+'</h3><p>'+P.desc+'</p><span class="m">'+plural(n,units[p][0],units[p][1],units[p][2])+' · прочитано '+done(p)+'</span></button>'});
+  h+='</div>';
+  if(last&&byId[last])h+='<div class="cont"><button data-go="'+last+'">Продовжити: '+PARTS[byId[last].part].short+' '+byId[last].n+' →</button></div>';
+  h+='<div class="src">Матеріали: Білоцерківський механіко-енергетичний фаховий коледж, цикл. комісія майстрів виробничого навчання, автор підручника — Олег Гладченко. У підручник входять розділи «Зміст заняття» (лекції) та «Зміст завдання» (графічні роботи).</div>';
+  $('page').innerHTML=h;$('page').className='page';
+  sideList(cur.part);tabs(cur.part);markCur();window.scrollTo(0,0);
+}
+function showLesson(id){
+  var x=byId[id];if(!x){showHome();return}
+  cur.part=x.part;cur.id=id;var P=PARTS[x.part],arr=B[x.part],i=arr.indexOf(x);
+  read[id]=1;store.set('read',read);store.set('last',id);
+  document.title=P.short+' '+x.n+'. '+x.title.slice(0,70);
+  var h='<div class="tb '+x.part+'" style="--ac:'+P.ac+'"><div><small>Частина</small><b>'+P.num.replace('Частина ','')+' · '+({lec:'Лекції',gr:'Графічні',sr:'Самостійна'})[x.part]+'</b></div><div><small>'+({lec:'Лекція',gr:'Графічна робота',sr:'Тема'})[x.part]+'</small><b>№ '+String(x.n).padStart(2,'0')+' з '+arr.length+'</b></div><div><small>Ілюстрацій</small><b>'+x.imgs+'</b></div><div><small>Слів</small><b>'+Math.round(x.words/10)*10+'</b></div><div class="title"><small>Тема</small><h1>'+esc(x.title)+'</h1></div></div>';
+  h+='<article class="doc" style="--ac:'+P.ac+'">'+x.html+'</article>';
+  var pv=arr[i-1],nx=arr[i+1];
+  h+='<nav class="pn" style="--ac:'+P.ac+'">'+(pv?'<a href="#'+pv.id+'"><small>← Попередня</small><span>'+esc(pv.title)+'</span></a>':'<a class="ph"></a>')+(nx?'<a href="#'+nx.id+'"><small>Наступна →</small><span>'+esc(nx.title)+'</span></a>':'<a class="ph"></a>')+'</nav>';
+  var pg=$('page');pg.innerHTML=h;pg.className='page';
+  pg.querySelectorAll('img[data-i]').forEach(function(im){
+    var m=B.img[im.dataset.i];if(!m){im.remove();return}
+    var tries=0;im.onerror=function(){if(tries++<4){var u='img/'+m.f+'?r='+tries;setTimeout(function(){im.src=u},400*tries)}};im.src='img/'+m.f;im.width=m.w;im.height=m.h;im.loading='eager';
+    var w=parseInt(im.dataset.w||0,10);
+    if(w){var cw=Math.max(150,Math.round(w*1.55));im.style.width='min(100%,'+cw+'px)';im.style.height='auto'}
+    else im.style.width='min(100%,'+Math.round(m.w/1.6)+'px)';
+    im.className=m.line?'line':'photo';
+  });
+  sideList(x.part);tabs(x.part);markCur();window.scrollTo(0,0);document.body.classList.remove('open');
+}
+function route(){var h=location.hash.replace('#','');if(h&&h.length>1&&h.slice(0,2)=='q-'){return}
+  if(h==='home'||!h){showHome();return}
+  if(byId[h]){showLesson(h);return}
+  showHome()}
+/* пошук */
+var idx=null;
+function build(){idx=[];['lec','gr','sr'].forEach(function(p){B[p].forEach(function(x){var d=document.createElement('div');d.innerHTML=x.html;idx.push({x:x,t:(x.title+' · '+(d.textContent||'')).replace(/\s+/g,' '),lt:null})})});idx.forEach(function(r){r.lt=r.t.toLowerCase()})}
+function search(q){
+  q=q.trim();if(q.length<2){route();return}
+  if(!idx)build();var ql=q.toLowerCase(),out=[];
+  idx.forEach(function(r){var k=r.lt.indexOf(ql);if(k<0)return;var cnt=r.lt.split(ql).length-1;out.push({r:r,k:k,c:cnt})});
+  out.sort(function(a,b){return b.c-a.c});
+  var h='<div class="hero"><div class="eyebrow">Пошук</div><h1 style="font-size:30px">«'+esc(q)+'» — '+(out.length?plural(out.length,'збіг','збіги','збігів'):'нічого не знайдено')+'</h1></div><ul class="res">';
+  out.slice(0,60).forEach(function(o){var t=o.r.t,s=Math.max(0,o.k-70),sn=t.slice(s,o.k+q.length+110);var re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');sn=esc(sn).replace(new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),function(m){return'<mark>'+m+'</mark>'});
+    h+='<li><a href="#'+o.r.x.id+'"><small class="'+o.r.x.part[0]+'">'+PARTS[o.r.x.part].short+' '+o.r.x.n+' · '+o.c+' збіг.</small><b>'+esc(o.r.x.title)+'</b><p>'+(s?'…':'')+sn+'…</p></a></li>'});
+  $('page').innerHTML=h+'</ul>';window.scrollTo(0,0)}
+/* події */
+document.addEventListener('click',function(e){
+  var go=e.target.closest('[data-go]');if(go){location.hash='#'+go.dataset.go;return}
+  var im=e.target.closest('.doc img');if(im){var lb=$('lb');$('lbi').src=im.src;$('lbi').className=im.className;lb.classList.remove('z');lb.classList.add('on');lb.scrollTop=0;return}
+});
+$('lbi').onclick=function(e){e.stopPropagation();$('lb').classList.toggle('z')};
+function closeLb(){$('lb').classList.remove('on','z')}
+$('lbx').onclick=closeLb;$('lb').onclick=function(e){if(e.target===$('lb'))closeLb()};
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){cur.part=t.dataset.p;location.hash='#'+B[cur.part][0].id}});
+$('home').onclick=function(){if(location.hash==='#home')showHome();else location.hash='#home'};
+$('fm').onclick=function(){setFs(fs-1)};$('fp').onclick=function(){setFs(fs+1)};$('inv').onclick=function(){setInv(!inv)};
+$('menu').onclick=function(){document.body.classList.toggle('open')};$('scrim').onclick=function(){document.body.classList.remove('open')};
+var sb=$('sbtn');sb.onclick=function(){document.body.classList.toggle('srch');if(document.body.classList.contains('srch'))$('q').focus()};
+function chk(){sb.style.display=window.matchMedia('(max-width:820px)').matches?'inline-flex':'none'}chk();window.addEventListener('resize',chk);
+var tm;$('q').addEventListener('input',function(){clearTimeout(tm);var v=this.value;tm=setTimeout(function(){search(v)},180)});
+$('q').addEventListener('keydown',function(e){if(e.key==='Escape'){this.value='';route()}});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){closeLb();document.body.classList.remove('open');return}
+  if(e.target.tagName==='INPUT'||$('lb').classList.contains('on'))return;
+  if(cur.id&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){var a=B[byId[cur.id].part],i=a.indexOf(byId[cur.id])+(e.key==='ArrowRight'?1:-1);if(a[i])location.hash='#'+a[i].id}
+});
+window.addEventListener('hashchange',function(){$('q').value='';route()});
+document.documentElement.style.setProperty('--fs',fs+'px');setInv(inv);
+route();
+})();
+</script>
+
+</html>
